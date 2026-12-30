@@ -1,0 +1,184 @@
+% Methodology: structure only. Each block lists what the prose has to say; numbers are from README.md.
+% Main text: what a reader needs to trust a "fails to compose" claim. Details move to the appendix stubs at the end.
+
+\section{Methodology}
+\label{sec:method}
+
+% Opening paragraph (3-4 sentences): the question (can a model compose, in one forward pass, facts it
+% learned separately?), the design in one line (shortcut-free Wikidata chains; only chains whose every
+% hop the model knows; the same chains with the facts in memory, in the prompt, or taught by
+% fine-tuning), and a pointer to the conditions figure.
+
+\subsection{Task: implicit $k$-hop composition}
+\label{sec:task}
+\begin{itemize}
+  \item Chain $c = (e_0, r_1, e_1, \dots, r_k, e_k)$ of facts $f_i = (e_{i-1}, r_i, e_i)$; bridge entities
+        $e_1, \dots, e_{k-1}$; answer $e_k$.
+  \item Composed question names only $e_0$ and $r_1, \dots, r_k$: ``What is the birth year of the director
+        of Gattaca?'' (Gattaca $\to$ Andrew Niccol $\to$ 1964).
+  \item Implicit = in one forward pass: reasoning off, answer only, no text before the answer
+        (enforcement in \S\ref{sec:models}).
+  \item Metric: composition accuracy at length $k$ over the chains usable for the model
+        (\S\ref{sec:usable}).
+\end{itemize}
+
+\subsection{Chains from Wikidata}
+\label{sec:chains}
+\paragraph{Source.} One Wikidata dump (2026-10-19) as a local entity store: a build sends no requests, is
+fixed to the dump's date, and involves no model.
+
+\paragraph{Relations.} 30 relations (authorship and sources of works; founders, owners and controllers of
+organisations; family and education; where and when something began or ended), each with $\geq 100$
+single-valued facts between popular entities. Excluded and why: categories (country, language, genre),
+terms of office, facts guessable from a name. Full list $\to$ Appendix~\ref{app:relations}.
+
+\paragraph{Random walks.} For $k = 1, \dots, 6$, walks of exactly $k$ hops from a start drawn evenly over the
+21 relations that lead on. Each step is uniform over the valid hops:
+\begin{itemize}
+  \item a relation that has only ever had one value (end times mark outdated values as often as
+        graduations or divorces);
+  \item a new entity with an English Wikipedia article and $\geq 40$ sitelinks;
+  \item a year or place only as the last hop;
+  \item no shortcut and no name leak (\S\ref{sec:shortcuts}).
+\end{itemize}
+Dead-end walks and walks through the same entities as an earlier one are dropped.
+
+\paragraph{Balance.} 2,000 chains per $k$; no answer above 2\% and no final relation above 20\% of a length.
+Experiments use the first 200 per $k$ (ids in random order).
+
+\paragraph{Repeated relations.} Long walks mostly follow family lines (royal houses, dynasties), so results
+are also split by whether a relation repeats in the chain.
+
+\subsection{Excluding shortcuts}
+\label{sec:shortcuts}
+% Key subsection: a composed question can be answered without composing. State the principle (remove
+% every route found rather than flag it), then the table.
+\begin{itemize}
+  \item Table~\ref{tab:shortcuts}: shortcut, example, rule. Rows: guessable answer, hub answer, shorter
+        route, name leak, guessed fact, unknown fact, visible reasoning.
+  \item Shorter route stated formally: no Wikidata statement links two non-consecutive entities of a chain.
+  \item Name leak: no entity is named in an earlier entity's name.
+\end{itemize}
+
+\subsection{Separating recall from composition}
+\label{sec:usable}
+\begin{itemize}
+  \item Knowledge probe: each fact asked once as a one-hop question in the chain's own wording, reasoning off.
+  \item Usable chain for model $M$: $M$ answers every hop; composition is scored on usable chains only, so
+        a miss is a failure to compose, not to recall.
+  \item Cross-model comparisons on the chains usable for both models.
+  \item Reference curve: the decay that missing knowledge alone would cause (fraction of chains with all
+        hops known, by $k$).
+\end{itemize}
+
+\subsection{Where the facts are: memory and prompt}
+\label{sec:conditions}
+% Figure: one chain shown under each condition (memory, prompt, half and half, fine-tuned).
+\paragraph{Memory.} Real chains, nothing in the prompt; facts come from pretraining.
+
+\paragraph{Prompt.} The same usable chains with the knowledge moved into the prompt.
+\begin{itemize}
+  \item Invented but realistic names by entity kind (people by Wikidata gender, titles, companies,
+        universities, towns); fixed word lists, no repeats within a prompt, none the name of a store item.
+  \item Facts stated as sentences (``The director of The Silent Harbor is Mary Ellison.'').
+  \item Decoy chains (4 by default; sweep up to 128) with the same relations and kinds of names, all facts
+        shuffled together; every year answer, the true one included, drawn from 1800--2000, so only the
+        named start identifies the chain. Without decoys the answer is the only fact of the last relation.
+  \item Read chains: each hop asked alone over the same facts; accuracy on chains whose hops are all read.
+  \item Why realistic names rather than syllables $\to$ Appendix~\ref{app:names}.
+\end{itemize}
+
+\paragraph{Real names in the prompt; half and half.} (Short; details in Appendix~\ref{app:mixed}.)
+\begin{itemize}
+  \item Real names: true, real decoy paths walked from the store under the dataset's rules, sharing no
+        entity with the chain and ending in a different answer.
+  \item Half and half: the first $\lfloor k/2 \rfloor$ facts in the prompt with invented names up to a real
+        bridge; the rest recalled. Control: the memory half asked alone from the real bridge.
+\end{itemize}
+
+\subsection{Facts taught by fine-tuning}
+\label{sec:finetune}
+% Motivation: pretraining confounds (frequency, co-occurrence, possibly composed facts seen in text).
+% Fine-tuning puts the same sentences about the same invented names in the weights, and no composed
+% fact was ever seen.
+\paragraph{Training data.}
+\begin{itemize}
+  \item Each fact is five statements of its relation (``The director of X is Y.'', ``X was directed by Y.'',
+        \dots), one example per sentence; no example holds two facts of a chain; no composed question is
+        ever trained.
+  \item Names unique over the whole training set (larger word lists).
+\end{itemize}
+
+\paragraph{Groups.} Table~\ref{tab:groups}: one model, chains split per length into groups by which hops are
+trained and which are given or recalled: weights, weights$\to$prompt, prompt$\to$weights,
+weights$\to$memory. Variants that replace the split groups:
+\begin{itemize}
+  \item together: each example states the whole chain in one passage (the condition of the two-hop curse);
+  \item ordered: hop $i$ of $k$ trained only into the LoRA weights of the $i$-th of $k$ bands of layers.
+\end{itemize}
+
+\paragraph{Making the tuned model a fair test.} One line each, evidence in Appendix~\ref{app:recipe}:
+\begin{itemize}
+  \item fillers: 1,000 facts outside every chain trained as one-hop questions (statements alone are stored
+        but not retrieved by questions);
+  \item chain questions: each chain fact's one-hop question trained, so long chains become usable;
+  \item replay: 1,000 real facts the base model knows, trained with its own answers, sharing no entity with
+        the tested chains; 300 held-out real facts asked after every epoch to track forgetting.
+\end{itemize}
+
+\paragraph{Training.} Qwen3-14B (4-bit, two seeds) and Llama-3.1-8B-Instruct; LoRA (rank 32, $\alpha=64$, all
+linear layers), learning rate $10^{-4}$, loss on target tokens only, length-bucketed batches up to 600
+padded tokens; stop at 95\% of probed facts known or 20 epochs. 50 chains per group and length.
+
+\paragraph{Tests.} Every trained fact as a probe (usable = all known), every prompt hop over its facts (read
+= all read), then the composed questions, with 4 decoys in every prompt.
+
+\subsection{Retrieval and long context over the same facts}
+\label{sec:retrieval}
+% Short: does the failure follow the facts or the access route? Details in Appendix~\ref{app:retrieval}.
+\begin{itemize}
+  \item Knowledge base: one passage per invented fact of a fine-tuning run (4,136), worded as in every prompt.
+  \item Retrieval: bge-base-en-v1.5, top 10 into the usual prompt; closed-book, single-shot, iterative
+        (one passage per round from the question plus the last passage, no model text), oracle (missing
+        chain facts swapped in).
+  \item Long context: all 4,136 passages in every prompt ($\approx$45k tokens, one fixed order); each chain
+        and each hop asked.
+\end{itemize}
+
+\subsection{Implicit versus explicit composition}
+\label{sec:explicit}
+\begin{itemize}
+  \item Same prompts and facts with reasoning on; answers paired with the implicit ones per chain.
+  \item Lower bound on hops followed in text: which bridge entities the reasoning names.
+\end{itemize}
+
+\subsection{Models, prompting and grading}
+\label{sec:models}
+\paragraph{Models.} DeepSeek V4.1 Flash, Kimi K3, Nemotron 3 Ultra (API); Qwen3-14B, Llama-3.1-8B-Instruct
+(local). Models that cannot turn reasoning off are excluded (GLM 5.3, gpt-oss, inkling).
+
+\paragraph{Prompt.} One prompt for every question in every test: the system message, ``Question: \dots'' and
+the answer-only line (facts before the question when given). Reasoning off and checked for reasoning tokens;
+greedy decoding; 48-token limit. Why the last line is needed (with many facts the model reasons in text and
+runs out of tokens).
+
+\paragraph{Grading.} Exact match against a normalized label, alias or Wikipedia title of the gold entity (or
+the part before a comma or parenthesis); years compared as integers; otherwise an LLM judge (DeepSeek V4.1
+Flash, temperature 0), which accepts the containing city for a district or building. Judge prompt and
+agreement check $\to$ Appendix~\ref{app:grading}.
+
+\paragraph{Statistics.} 95\% Wilson intervals; Fisher's exact test for the together-vs-apart comparison.
+
+% Main-text floats referenced above.
+% \begin{table}[t] ... \caption{Shortcuts and the rule that removes each.} \label{tab:shortcuts} \end{table}
+% \begin{table}[t] ... \caption{Fine-tuning groups: trained hops and how each chain is asked.} \label{tab:groups} \end{table}
+% \begin{figure}[t] ... \caption{One chain under each condition.} \label{fig:conditions} \end{figure}
+
+% Appendix stubs:
+% app:relations  the 30 relations, their question wordings, the 21 that lead on; per-k ending counts.
+% app:names      name generation; realistic vs syllable names (DeepSeek, 4 decoys: 67% vs 49% at k=4).
+% app:mixed      real-name decoy paths (gen_decoys), half-and-half construction.
+% app:recipe     fine-tuning recipe ablations: statement-only recall (97% vs 68%), fillers, replay
+%                (14% of real facts kept without it), lr 1e-4 vs 2e-4.
+% app:retrieval  retrieval and long-context settings, prompt caching.
+% app:grading    judge prompt, exact/judge split, a hand-checked sample.

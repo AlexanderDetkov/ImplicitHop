@@ -1,0 +1,18 @@
+{
+  "store": "/home/alexanderdetkov/wikidata-dump/entities-20261019-v3.sqlite",
+  "output": "/home/alexanderdetkov/multihop/experiments/multihop/runs/wd-20261019-v4",
+  "min_sitelinks": 40,
+  "hops": 6,
+  "per_length": 2000,
+  "walks": 2600,
+  "rounds": 500,
+  "cap": 0.02,
+  "ending_cap": 0.2,
+  "seed": 0,
+  "environment": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/home/alexanderdetkov/.envs/main/bin/python3",
+    "platform": "linux",
+    "packages": {}
+  }
+}

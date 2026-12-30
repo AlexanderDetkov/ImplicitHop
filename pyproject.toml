@@ -1,0 +1,15 @@
+[project]
+name = "multihop-composition"
+version = "0.1.0"
+description = "Implicit multi-hop composition of Wikidata facts: from memory, from the prompt, and both"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+plots = ["matplotlib"]
+local = ["torch", "transformers", "peft", "bitsandbytes", "accelerate", "sentence-transformers"]
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

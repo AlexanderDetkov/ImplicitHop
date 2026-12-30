@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+
+# Local only: the Wikidata entity store (1 GB) and run outputs (5.6 GB: model calls, adapters, cache).
+/wikidata-dump/
+/runs/*
+
+# The dataset itself is kept.
+!/runs/wd-20261019-v4/
+/runs/wd-20261019-v4/*
+!/runs/wd-20261019-v4/*.json
+!/runs/wd-20261019-v4/*.jsonl

@@ -1,0 +1,702 @@
+{
+  "starts": {
+    "P57": 2372,
+    "P58": 2259,
+    "P162": 2427,
+    "P86": 2663,
+    "P50": 804,
+    "P170": 1046,
+    "P61": 1821,
+    "P178": 699,
+    "P272": 2315,
+    "P176": 719,
+    "P449": 379,
+    "P144": 1700,
+    "P112": 2021,
+    "P749": 816,
+    "P127": 1996,
+    "P22": 7301,
+    "P25": 5570,
+    "P26": 9165,
+    "P1066": 1966,
+    "P184": 1097,
+    "P69": 11512
+  },
+  "edges": 9289,
+  "chains": {
+    "1": {
+      "n": 2000,
+      "walks": 2583,
+      "candidates": 2040,
+      "repeated": 0,
+      "distinct_answers": 1039,
+      "endings": [
+        [
+          "inception year",
+          280
+        ],
+        [
+          "birth year",
+          247
+        ],
+        [
+          "publication year",
+          231
+        ],
+        [
+          "birthplace",
+          151
+        ],
+        [
+          "director",
+          130
+        ],
+        [
+          "death year",
+          128
+        ],
+        [
+          "original broadcaster",
+          97
+        ],
+        [
+          "composer",
+          87
+        ],
+        [
+          "place of death",
+          87
+        ],
+        [
+          "production company",
+          69
+        ],
+        [
+          "headquarters location",
+          60
+        ],
+        [
+          "author",
+          43
+        ],
+        [
+          "creator",
+          42
+        ],
+        [
+          "source material",
+          39
+        ],
+        [
+          "discoverer or inventor",
+          31
+        ],
+        [
+          "producer",
+          31
+        ],
+        [
+          "screenwriter",
+          30
+        ],
+        [
+          "place of formation",
+          25
+        ],
+        [
+          "father",
+          25
+        ],
+        [
+          "owner",
+          24
+        ],
+        [
+          "parent organization",
+          23
+        ],
+        [
+          "developer",
+          23
+        ],
+        [
+          "founder",
+          21
+        ],
+        [
+          "spouse",
+          15
+        ],
+        [
+          "burial place",
+          14
+        ],
+        [
+          "alma mater",
+          14
+        ],
+        [
+          "manufacturer",
+          12
+        ],
+        [
+          "doctoral advisor",
+          10
+        ],
+        [
+          "teacher",
+          6
+        ],
+        [
+          "mother",
+          5
+        ]
+      ],
+      "top_answers": [
+        [
+          "2014",
+          16
+        ],
+        [
+          "London",
+          14
+        ],
+        [
+          "2001",
+          14
+        ],
+        [
+          "2009",
+          13
+        ],
+        [
+          "2007",
+          13
+        ]
+      ]
+    },
+    "2": {
+      "n": 2000,
+      "walks": 5166,
+      "candidates": 2199,
+      "repeated": 42,
+      "distinct_answers": 771,
+      "endings": [
+        [
+          "birth year",
+          400
+        ],
+        [
+          "inception year",
+          361
+        ],
+        [
+          "birthplace",
+          343
+        ],
+        [
+          "death year",
+          271
+        ],
+        [
+          "place of death",
+          140
+        ],
+        [
+          "headquarters location",
+          109
+        ],
+        [
+          "place of formation",
+          91
+        ],
+        [
+          "owner",
+          64
+        ],
+        [
+          "father",
+          41
+        ],
+        [
+          "parent organization",
+          36
+        ],
+        [
+          "burial place",
+          25
+        ],
+        [
+          "alma mater",
+          23
+        ],
+        [
+          "mother",
+          17
+        ],
+        [
+          "founder",
+          15
+        ],
+        [
+          "publication year",
+          14
+        ],
+        [
+          "teacher",
+          13
+        ],
+        [
+          "spouse",
+          10
+        ],
+        [
+          "doctoral advisor",
+          7
+        ],
+        [
+          "source material",
+          5
+        ],
+        [
+          "creator",
+          4
+        ],
+        [
+          "composer",
+          2
+        ],
+        [
+          "manufacturer",
+          2
+        ],
+        [
+          "production company",
+          2
+        ],
+        [
+          "author",
+          2
+        ],
+        [
+          "director",
+          1
+        ],
+        [
+          "developer",
+          1
+        ],
+        [
+          "discoverer or inventor",
+          1
+        ]
+      ],
+      "top_answers": [
+        [
+          "Los Angeles",
+          40
+        ],
+        [
+          "New York City",
+          40
+        ],
+        [
+          "Burbank",
+          39
+        ],
+        [
+          "The Walt Disney Company",
+          27
+        ],
+        [
+          "1927",
+          25
+        ]
+      ]
+    },
+    "3": {
+      "n": 2000,
+      "walks": 28413,
+      "candidates": 2136,
+      "repeated": 550,
+      "distinct_answers": 841,
+      "endings": [
+        [
+          "inception year",
+          371
+        ],
+        [
+          "birth year",
+          364
+        ],
+        [
+          "death year",
+          341
+        ],
+        [
+          "birthplace",
+          175
+        ],
+        [
+          "place of death",
+          165
+        ],
+        [
+          "father",
+          131
+        ],
+        [
+          "headquarters location",
+          104
+        ],
+        [
+          "place of formation",
+          101
+        ],
+        [
+          "mother",
+          46
+        ],
+        [
+          "owner",
+          42
+        ],
+        [
+          "parent organization",
+          40
+        ],
+        [
+          "founder",
+          37
+        ],
+        [
+          "burial place",
+          34
+        ],
+        [
+          "doctoral advisor",
+          17
+        ],
+        [
+          "spouse",
+          11
+        ],
+        [
+          "alma mater",
+          8
+        ],
+        [
+          "teacher",
+          8
+        ],
+        [
+          "source material",
+          3
+        ],
+        [
+          "creator",
+          1
+        ],
+        [
+          "publication year",
+          1
+        ]
+      ],
+      "top_answers": [
+        [
+          "1923",
+          40
+        ],
+        [
+          "Burbank",
+          40
+        ],
+        [
+          "New York City",
+          40
+        ],
+        [
+          "Tupelo",
+          27
+        ],
+        [
+          "Comcast",
+          26
+        ]
+      ]
+    },
+    "4": {
+      "n": 2000,
+      "walks": 111069,
+      "candidates": 2290,
+      "repeated": 1353,
+      "distinct_answers": 949,
+      "endings": [
+        [
+          "death year",
+          400
+        ],
+        [
+          "birth year",
+          400
+        ],
+        [
+          "father",
+          308
+        ],
+        [
+          "birthplace",
+          226
+        ],
+        [
+          "place of death",
+          181
+        ],
+        [
+          "inception year",
+          137
+        ],
+        [
+          "mother",
+          96
+        ],
+        [
+          "burial place",
+          64
+        ],
+        [
+          "headquarters location",
+          47
+        ],
+        [
+          "founder",
+          47
+        ],
+        [
+          "place of formation",
+          38
+        ],
+        [
+          "alma mater",
+          16
+        ],
+        [
+          "teacher",
+          13
+        ],
+        [
+          "doctoral advisor",
+          12
+        ],
+        [
+          "parent organization",
+          10
+        ],
+        [
+          "spouse",
+          4
+        ],
+        [
+          "source material",
+          1
+        ]
+      ],
+      "top_answers": [
+        [
+          "Philadelphia",
+          28
+        ],
+        [
+          "Tupelo",
+          28
+        ],
+        [
+          "Alexander Graham Bell",
+          26
+        ],
+        [
+          "1963",
+          26
+        ],
+        [
+          "Albuquerque",
+          24
+        ]
+      ]
+    },
+    "5": {
+      "n": 2000,
+      "walks": 387450,
+      "candidates": 2777,
+      "repeated": 1799,
+      "distinct_answers": 901,
+      "endings": [
+        [
+          "birth year",
+          400
+        ],
+        [
+          "death year",
+          400
+        ],
+        [
+          "father",
+          400
+        ],
+        [
+          "birthplace",
+          278
+        ],
+        [
+          "place of death",
+          222
+        ],
+        [
+          "mother",
+          147
+        ],
+        [
+          "burial place",
+          75
+        ],
+        [
+          "inception year",
+          46
+        ],
+        [
+          "teacher",
+          10
+        ],
+        [
+          "founder",
+          6
+        ],
+        [
+          "alma mater",
+          6
+        ],
+        [
+          "doctoral advisor",
+          5
+        ],
+        [
+          "spouse",
+          2
+        ],
+        [
+          "headquarters location",
+          2
+        ],
+        [
+          "parent organization",
+          1
+        ]
+      ],
+      "top_answers": [
+        [
+          "Edinburgh",
+          25
+        ],
+        [
+          "Albuquerque",
+          18
+        ],
+        [
+          "Uranus",
+          15
+        ],
+        [
+          "Westminster Abbey",
+          15
+        ],
+        [
+          "Basilica of Saint-Denis",
+          14
+        ]
+      ]
+    },
+    "6": {
+      "n": 2000,
+      "walks": 1038366,
+      "candidates": 2853,
+      "repeated": 1960,
+      "distinct_answers": 831,
+      "endings": [
+        [
+          "father",
+          400
+        ],
+        [
+          "birth year",
+          400
+        ],
+        [
+          "death year",
+          400
+        ],
+        [
+          "birthplace",
+          277
+        ],
+        [
+          "place of death",
+          234
+        ],
+        [
+          "mother",
+          158
+        ],
+        [
+          "burial place",
+          86
+        ],
+        [
+          "teacher",
+          13
+        ],
+        [
+          "inception year",
+          12
+        ],
+        [
+          "alma mater",
+          11
+        ],
+        [
+          "founder",
+          5
+        ],
+        [
+          "spouse",
+          3
+        ],
+        [
+          "headquarters location",
+          1
+        ]
+      ],
+      "top_answers": [
+        [
+          "Chaos",
+          22
+        ],
+        [
+          "1503",
+          16
+        ],
+        [
+          "Westminster Abbey",
+          13
+        ],
+        [
+          "Leopold I, Holy Roman Emperor",
+          11
+        ],
+        [
+          "Westminster",
+          11
+        ]
+      ]
+    }
+  }
+}
